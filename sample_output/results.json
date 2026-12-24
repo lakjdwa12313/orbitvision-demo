@@ -1,0 +1,171 @@
+{
+  "project": "星迹智鉴 基于时序天基图像的星点测光与运动目标识别系统",
+  "input": {
+    "frame_count": 15,
+    "width": 4096,
+    "height": 4096,
+    "exposure_ms": 1500,
+    "start_time": "2026-03-30T16:32:05.4132",
+    "end_time": "2026-03-30T16:32:26.4272"
+  },
+  "star_detection": {
+    "frame": 8,
+    "file": "20260330163215892_9901.fits",
+    "count": 19005,
+    "threshold_sigma": 6.0,
+    "background": 19.946989059448242,
+    "background_rms": 7.691152095794678,
+    "faintest": {
+      "x": 491.0226748420213,
+      "y": 3085.0226749098665,
+      "flux": 345.9453125,
+      "instrumental_mag": 5.738454916836177
+    },
+    "magnitude_note": "相对仪器星等，99.5百分位可靠星源定义为零点。原始数据未提供绝对测光零点。"
+  },
+  "motion_detection": {
+    "raw_streaks": 12,
+    "tracks": [
+      {
+        "identifier": "T-A",
+        "detections": 7,
+        "frames": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "speed_px_s": 37.452478788790366,
+        "direction_deg": 317.3688685993818,
+        "fit_r2": 0.9995348385926633,
+        "confidence": "high",
+        "mean_length_px": 54.89272953688107
+      },
+      {
+        "identifier": "T-B",
+        "detections": 1,
+        "frames": [
+          1
+        ],
+        "speed_px_s": null,
+        "direction_deg": null,
+        "fit_r2": null,
+        "confidence": "medium",
+        "mean_length_px": 596.3623059852123
+      },
+      {
+        "identifier": "T-C",
+        "detections": 1,
+        "frames": [
+          3
+        ],
+        "speed_px_s": null,
+        "direction_deg": null,
+        "fit_r2": null,
+        "confidence": "candidate",
+        "mean_length_px": 30.463092423455635
+      },
+      {
+        "identifier": "T-D",
+        "detections": 1,
+        "frames": [
+          2
+        ],
+        "speed_px_s": null,
+        "direction_deg": null,
+        "fit_r2": null,
+        "confidence": "candidate",
+        "mean_length_px": 29.120439557122072
+      },
+      {
+        "identifier": "T-E",
+        "detections": 1,
+        "frames": [
+          4
+        ],
+        "speed_px_s": null,
+        "direction_deg": null,
+        "fit_r2": null,
+        "confidence": "candidate",
+        "mean_length_px": 28.284271247461902
+      },
+      {
+        "identifier": "T-F",
+        "detections": 1,
+        "frames": [
+          15
+        ],
+        "speed_px_s": null,
+        "direction_deg": null,
+        "fit_r2": null,
+        "confidence": "candidate",
+        "mean_length_px": 28.284271247461902
+      }
+    ]
+  },
+  "innovation_metrics": [
+    {
+      "metric": "可靠星点数量",
+      "value": 19005,
+      "unit": "个",
+      "meaning": "用于星敏感器匹配、姿态估计和背景建模"
+    },
+    {
+      "metric": "背景中值稳定度",
+      "value": 0.35592812720158384,
+      "unit": "DN",
+      "meaning": "评估15帧成像背景的一致性"
+    },
+    {
+      "metric": "背景噪声均值",
+      "value": 7.511840057373047,
+      "unit": "DN",
+      "meaning": "支持检测阈值自适应与图像质量评价"
+    },
+    {
+      "metric": "饱和像素比例",
+      "value": 1.9873066748066747E-06,
+      "unit": "%",
+      "meaning": "衡量高亮目标和传感器动态范围占用"
+    },
+    {
+      "metric": "连续目标像面速度",
+      "value": 37.452478788790366,
+      "unit": "px/s",
+      "meaning": "由多帧线性拟合得到，可用于轨迹外推"
+    },
+    {
+      "metric": "可信运动目标及候选",
+      "value": 2,
+      "unit": "条",
+      "meaning": "用于空间目标告警与人工复核"
+    },
+    {
+      "metric": "平台地心距离均值",
+      "value": 6881.866065546232,
+      "unit": "km",
+      "meaning": "由辅助数据恢复观测平台轨道状态"
+    },
+    {
+      "metric": "平台速度均值",
+      "value": 7.610526662990017,
+      "unit": "km/s",
+      "meaning": "用于解释视场运动与观测几何"
+    },
+    {
+      "metric": "姿态角速度均值",
+      "value": 0.0635312394337822,
+      "unit": "deg/s",
+      "meaning": "用于成像稳定性与拖影风险评估"
+    }
+  ],
+  "quality": {
+    "background_level_mean": 26.263343556722006,
+    "background_level_std": 0.35592812720158384,
+    "noise_rms_mean": 7.511840057373047,
+    "saturated_pixel_percent_mean": 1.9873066748066747E-06
+  }
+}

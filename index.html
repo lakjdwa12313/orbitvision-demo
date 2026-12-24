@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="星迹智鉴对时序 FITS 图像进行星点测光和运动目标识别。查看附件中的星点、迹线和多帧轨迹分析结果。">
+  <title>星迹智鉴 · 天基图像分析</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>星迹智鉴</a>
+      <nav aria-label="页面导航">
+        <a href="#results">示例结果</a>
+        <a href="#method">分析流程</a>
+        <a href="#files">示例文件</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">第十九届先进机器人及仿真技术大赛 · 太空目标识别仿真组</p>
+        <h1 id="title">星迹智鉴</h1>
+        <p class="hero-lead">时序天基图像的星点测光与运动目标识别</p>
+        <p class="hero-description">从 15 帧 FITS 图像识别恒星、提取运动迹线，并通过多帧拟合测量目标的像面速度。这里展示项目附件提供的一次分析结果。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#results">查看示例结果 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#local">了解本机运行</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-image">
+          <img src="./sample_output/star_detection.png" alt="示例第 8 帧的恒星识别图，橙色标记为可靠星点，黄色圆圈标出最暗可靠星源" width="1024" height="1024" fetchpriority="high">
+        </div>
+        <figcaption><span><i aria-hidden="true"></i>第 8 帧 · 星点识别</span><span>4096 × 4096 px</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="shell section" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">示例结果</h2>
+        <p>15 帧 16 位 FITS 图像，单帧曝光 1500 ms。</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>第 8 帧可靠星点</dt><dd>19,005 <small>个</small></dd></div>
+        <div><dt>最暗可靠星源</dt><dd>5.738 <small>相对星等</small></dd></div>
+        <div><dt>中、高置信度运动目标</dt><dd>2 <small>个</small></dd></div>
+        <div><dt>T-A 像面速度</dt><dd>37.45 <small>px/s</small></dd></div>
+      </dl>
+
+      <div class="image-grid">
+        <figure class="result-figure">
+          <a href="./sample_output/star_detection.png" aria-label="查看星点识别原图"><img src="./sample_output/star_detection.png" alt="橙色点标记可靠星源，黄色圆圈标出最暗可靠星源" width="1024" height="1024" loading="lazy"></a>
+          <figcaption><h3>星点识别</h3><p>最暗可靠星源的像素坐标约为 (491.0, 3085.0)。</p></figcaption>
+        </figure>
+        <figure class="result-figure">
+          <a href="./sample_output/motion_detection.png" aria-label="查看运动目标识别原图"><img src="./sample_output/motion_detection.png" alt="运动目标识别图，标出 T-A 的多帧轨迹和单帧检测候选" width="1024" height="1024" loading="lazy"></a>
+          <figcaption><h3>运动目标识别</h3><p>12 处迹线检测形成 6 条轨迹或候选。</p></figcaption>
+        </figure>
+      </div>
+
+      <details class="tracks">
+        <summary>查看 6 条轨迹与候选</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="运动目标轨迹表">
+          <table>
+            <thead><tr><th scope="col">编号</th><th scope="col">置信度</th><th scope="col">检测帧</th><th scope="col">像面速度</th><th scope="col">拟合 R²</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T-A</th><td class="high">高</td><td>9–15</td><td>37.45 px/s</td><td>0.9995</td></tr>
+              <tr><th scope="row">T-B</th><td class="medium">中</td><td>1</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">T-C</th><td>待复核</td><td>3</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">T-D</th><td>待复核</td><td>2</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">T-E</th><td>待复核</td><td>4</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">T-F</th><td>待复核</td><td>15</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="method" class="shell section" aria-labelledby="method-title">
+      <div class="section-head"><h2 id="method-title">分析流程</h2></div>
+      <ol class="steps">
+        <li><h3>读取与校验 FITS</h3><p>核验文件头、图像尺寸和文件长度，按观测时间排列 15 帧图像。</p></li>
+        <li><h3>提取星点与测光</h3><p>在指定单帧识别可靠星源，以其流量的 99.5 百分位为零点计算相对仪器星等。</p></li>
+        <li><h3>检测迹线并关联</h3><p>用时序中值抑制静态星场，从正残差提取运动迹线，并对跨帧目标进行线性拟合。</p></li>
+      </ol>
+      <p class="science-note">示例星等采用相对仪器星等。换算为标准星等需要绝对测光零点等额外标定信息。</p>
+    </section>
+
+    <section id="files" class="shell section" aria-labelledby="files-title">
+      <div class="section-head"><h2 id="files-title">示例文件</h2></div>
+      <ul class="downloads">
+        <li><a href="./sample_output/analysis_report.md" download><span>分析报告</span><span class="file-type">MD ↓</span></a></li>
+        <li><a href="./sample_output/results.json" download><span>结构化结果</span><span class="file-type">JSON ↓</span></a></li>
+        <li><a href="./sample_output/motion_detections.csv" download><span>运动迹线明细</span><span class="file-type">CSV ↓</span></a></li>
+        <li><a href="./sample_output/innovation_metrics.csv" download><span>扩展分析指标</span><span class="file-type">CSV ↓</span></a></li>
+      </ul>
+    </section>
+
+    <section id="local" class="shell section local" aria-labelledby="local-title">
+      <div class="local-inner">
+        <h2 id="local-title">本机运行</h2>
+        <p>在 Windows 上解压运行包，打开 <code>OrbitVision.exe</code>。在浏览器打开的本机界面填写赛事 FITS 数据目录和结果输出目录，再点击「开始分析」。FITS 数据由本机读取。</p>
+        <p>源码和运行包保存在私有 GitHub 仓库。本页提供示例浏览和结果下载。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>星迹智鉴</span><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>
